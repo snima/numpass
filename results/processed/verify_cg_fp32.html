@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NUMPASS Report — cg_rvv</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; color: #0f172a; background: #f8fafc; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  code { background: #f1f5f9; padding: 0.15rem 0.35rem; border-radius: 4px; }
+  .muted { color: #64748b; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>NUMPASS Report</h1>
+    <p><strong>Binary:</strong> <code>/home/nima/Fosdem_2027/riscv/kernels/bin/cg_rvv</code><br/>
+       <strong>SHA-256:</strong> <code>1717aa35e4e63ec7d91bdcd0ee949d12e002d9c278cc94dc41e7f91279a4ab45</code><br/>
+       <strong>ISA:</strong> <code>RV64GCV</code> |
+       <strong>Portability:</strong> <strong>FAIL</strong> |
+       <strong>Disagreement Observed:</strong> True</p>
+  </div>
+  <div class="card">
+    <h2>VLEN Comparison</h2>
+    <table>
+      <thead><tr><th>VLEN</th><th>ISA</th><th>Result</th><th>Hex Float</th><th>Abs Error</th><th>Rel Error</th><th>ULP</th><th>Contract</th></tr></thead>
+      <tbody><tr><td>128</td><td>OK</td><td><code>1.41108602e-05</code></td><td><code>0x1.d97b5ep-17</code></td><td><code>-</code></td><td><code>-</code></td><td><code>-</code></td><td><span style='color:#dc2626;font-weight:700'>FAIL</span></td></tr><tr><td>256</td><td>OK</td><td><code>1.44965219e-05</code></td><td><code>0x1.e66c2cp-17</code></td><td><code>-</code></td><td><code>-</code></td><td><code>-</code></td><td><span style='color:#dc2626;font-weight:700'>FAIL</span></td></tr><tr><td>512</td><td>OK</td><td><code>1.43452408e-05</code></td><td><code>0x1.e158aep-17</code></td><td><code>-</code></td><td><code>-</code></td><td><code>-</code></td><td><span style='color:#dc2626;font-weight:700'>FAIL</span></td></tr><tr><td>1024</td><td>OK</td><td><code>1.29417604e-05</code></td><td><code>0x1.b240ep-17</code></td><td><code>-</code></td><td><code>-</code></td><td><code>-</code></td><td><span style='color:#16a34a;font-weight:700'>PASS</span></td></tr></tbody>
+    </table>
+  </div>
+  <p class="muted">Empirical PASS/FAIL covers only the tested binary, input arguments, backend, and VLEN configurations. Empirical PASS does not prove numerical correctness for all inputs or all RVV microarchitectures.</p>
+</body>
+</html>

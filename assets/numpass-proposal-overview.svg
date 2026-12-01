@@ -1,0 +1,179 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clean light archival canvas suitable for PDF proposals, grants, and slides -->
+  <rect width="1200" height="760" fill="#fafaf9"/>
+  <rect x="20" y="20" width="1160" height="720" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5"/>
+
+  <style>
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .s { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+
+  <!-- Header Banner -->
+  <g transform="translate(46, 38) scale(0.85)">
+    <rect x="11" y="5" width="42" height="54" rx="6" stroke="#18181b" stroke-width="2.6"/>
+    <line x1="18" y1="6.5" x2="18" y2="57.5" stroke="#18181b" stroke-opacity="0.3" stroke-width="1.6"/>
+    <rect x="23" y="14" width="24" height="4.2" rx="1.2" fill="#2563eb"/>
+    <rect x="23" y="21" width="11" height="4.2" rx="1.2" fill="#18181b" fill-opacity="0.85"/>
+    <rect x="36" y="21" width="11" height="4.2" rx="1.2" fill="#2563eb"/>
+    <rect x="23" y="28" width="4.8" height="4.2" rx="1" fill="#18181b" fill-opacity="0.75"/>
+    <rect x="29.4" y="28" width="4.8" height="4.2" rx="1" fill="#2563eb"/>
+    <rect x="35.8" y="28" width="4.8" height="4.2" rx="1" fill="#18181b" fill-opacity="0.75"/>
+    <rect x="42.2" y="28" width="4.8" height="4.2" rx="1" fill="#d97706"/>
+    <rect x="26" y="42" width="18" height="9" rx="1.5" stroke="#d97706" stroke-width="1.8"/>
+    <line x1="26" y1="46.5" x2="32" y2="46.5" stroke="#d97706" stroke-width="1.6"/>
+    <line x1="38" y1="46.5" x2="44" y2="46.5" stroke="#d97706" stroke-width="1.6"/>
+    <circle cx="35" cy="46.5" r="2.6" fill="#d97706"/>
+  </g>
+  <text x="108" y="68" fill="#18181b" font-size="28" font-weight="700" class="m">numpass</text>
+  <text x="242" y="68" fill="#52525b" font-size="18" font-weight="500" class="s">Same Binary, Different Numbers</text>
+  <text x="108" y="90" fill="#71717a" font-size="13" class="s">Numerical Portability Verification, First-Divergence Localization, and RVV Instruction Observability for RISC-V Vector (RV64GCV)</text>
+
+  <rect x="945" y="48" width="205" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="1047" y="71" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="600" class="m">RVV 1.0 · Open Source</text>
+
+  <line x1="46" y1="112" x2="1154" y2="112" stroke="#e4e4e7"/>
+
+  <!-- SECTION 1: THE PROBLEM (Left) -->
+  <text x="50" y="142" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">1. THE PROBLEM: ISA COMPLIANCE != NUMERICAL PORTABILITY</text>
+
+  <rect x="50" y="156" width="530" height="222" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="70" y="182" fill="#18181b" font-size="13.5" font-weight="600" class="s">A single RV64GCV binary regroups FP32 lanes by VLMAX = VLEN / 32:</text>
+
+  <!-- Visual Lane Split bars -->
+  <text x="70" y="214" fill="#52525b" font-size="11.5" class="m">VLEN=128  (4 lanes)</text>
+  <rect x="220" y="201" width="80" height="18" rx="3" fill="#2563eb"/>
+  <rect x="304" y="201" width="80" height="18" rx="3" fill="#60a5fa"/>
+  <rect x="388" y="201" width="80" height="18" rx="3" fill="#93c5fd"/>
+  <rect x="472" y="201" width="80" height="18" rx="3" fill="#d97706"/>
+
+  <text x="70" y="246" fill="#52525b" font-size="11.5" class="m">VLEN=256  (8 lanes)</text>
+  <g transform="translate(220, 233)">
+    <rect x="0" y="0" width="38" height="18" rx="2.5" fill="#2563eb"/>
+    <rect x="42" y="0" width="38" height="18" rx="2.5" fill="#60a5fa"/>
+    <rect x="84" y="0" width="38" height="18" rx="2.5" fill="#93c5fd"/>
+    <rect x="126" y="0" width="38" height="18" rx="2.5" fill="#d97706"/>
+    <rect x="168" y="0" width="38" height="18" rx="2.5" fill="#2563eb"/>
+    <rect x="210" y="0" width="38" height="18" rx="2.5" fill="#60a5fa"/>
+    <rect x="252" y="0" width="38" height="18" rx="2.5" fill="#93c5fd"/>
+    <rect x="294" y="0" width="38" height="18" rx="2.5" fill="#d97706"/>
+  </g>
+
+  <text x="70" y="278" fill="#52525b" font-size="11.5" class="m">VLEN=512  (16 lanes)</text>
+  <g transform="translate(220, 265)">
+    <rect x="0" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
+    <rect x="21" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
+    <rect x="42" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
+    <rect x="63" y="0" width="17" height="18" rx="2" fill="#d97706"/>
+    <rect x="84" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
+    <rect x="105" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
+    <rect x="126" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
+    <rect x="147" y="0" width="17" height="18" rx="2" fill="#d97706"/>
+    <rect x="168" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
+    <rect x="189" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
+    <rect x="210" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
+    <rect x="231" y="0" width="17" height="18" rx="2" fill="#d97706"/>
+    <rect x="252" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
+    <rect x="273" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
+    <rect x="294" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
+    <rect x="315" y="0" width="17" height="18" rx="2" fill="#d97706"/>
+  </g>
+
+  <text x="70" y="310" fill="#52525b" font-size="11.5" class="m">VLEN=1024 (32 lanes)</text>
+  <rect x="220" y="297" width="332" height="18" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="386" y="310" text-anchor="middle" fill="#334155" font-size="10.5" class="m">32 independent FP32 accumulators -&gt; 4 distinct sums</text>
+
+  <text x="70" y="346" fill="#b91c1c" font-size="12" font-weight="600" class="s">Even ordered reduction (vfredosum) diverges across VLENs because</text>
+  <text x="70" y="364" fill="#52525b" font-size="12" class="s">preceding vfadd.vv / vfmacc.vv strip-mining changes associativity trees.</text>
+
+  <!-- SECTION 2: THE TOOL (Right) -->
+  <text x="610" y="142" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">2. THE TOOL: numpass WORKFLOW (CLI + CI)</text>
+
+  <rect x="610" y="156" width="540" height="222" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- 4 compact workflow steps -->
+  <rect x="630" y="174" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="644" y="196" fill="#2563eb" font-size="11.5" font-weight="700" class="m">numpass compare / verify</text>
+  <text x="644" y="216" fill="#334155" font-size="11.5" class="s">Runs one unmodified RV64GCV</text>
+  <text x="644" y="232" fill="#334155" font-size="11.5" class="s">ELF across VLEN=128..1024</text>
+  <text x="644" y="248" fill="#64748b" font-size="11" class="m">SHA-256 + YAML contracts</text>
+
+  <rect x="888" y="174" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="902" y="196" fill="#2563eb" font-size="11.5" font-weight="700" class="m">Exact Bit-Pattern ULP</text>
+  <text x="902" y="216" fill="#334155" font-size="11.5" class="s">Lossless IEEE-754 decoding</text>
+  <text x="902" y="232" fill="#334155" font-size="11.5" class="s">(fp32_bits / hex_float) plus</text>
+  <text x="902" y="248" fill="#64748b" font-size="11" class="m">80-digit mpmath checks</text>
+
+  <rect x="630" y="274" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="644" y="296" fill="#d97706" font-size="11.5" font-weight="700" class="m">numpass divergence</text>
+  <text x="644" y="316" fill="#334155" font-size="11.5" class="s">Aligns stage checkpoints across</text>
+  <text x="644" y="332" fill="#334155" font-size="11.5" class="s">VLENs to locate the exact first</text>
+  <text x="644" y="348" fill="#64748b" font-size="11" class="m">step where bit patterns split</text>
+
+  <rect x="888" y="274" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="902" y="296" fill="#15803d" font-size="11.5" font-weight="700" class="m">numpass observe</text>
+  <text x="902" y="316" fill="#334155" font-size="11.5" class="s">Static RVV disassembler audit:</text>
+  <text x="902" y="332" fill="#334155" font-size="11.5" class="s">classifies vfmacc, vfwmacc,</text>
+  <text x="902" y="348" fill="#64748b" font-size="11" class="m">vfredosum/usum, memory stride</text>
+
+  <!-- SECTION 3: REAL EMPIRICAL RESULTS (Full width) -->
+  <text x="50" y="416" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">3. VERIFIED EMPIRICAL EVIDENCE (REAL STATIC RV64GCV BINARIES ON QEMU 8.2.2)</text>
+
+  <!-- 4 Result Cards -->
+  <rect x="50" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="68" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">Dot Product (N=4096)</text>
+  <text x="68" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">vfmacc.vv: 10/10 seeds FAIL</text>
+  <text x="68" y="496" fill="#52525b" font-size="11.5" class="s">Up to 37.8% rel error and</text>
+  <text x="68" y="512" fill="#52525b" font-size="11.5" class="s">2.1M ULPs cross-VLEN spread.</text>
+  <line x1="68" y1="528" x2="294" y2="528" stroke="#f1f5f9"/>
+  <text x="68" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">vfwmacc.vv: 0 ULPs (PASS)</text>
+  <text x="68" y="566" fill="#64748b" font-size="11" class="s">0 extra DRAM bytes loaded</text>
+
+  <rect x="330" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="348" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">2D PDE Conjugate Gradient</text>
+  <text x="348" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">fp32: 43 vs 36 iterations</text>
+  <text x="348" y="496" fill="#52525b" font-size="11.5" class="s">VLEN 128-512 pay +19.4% extra</text>
+  <text x="348" y="512" fill="#52525b" font-size="11.5" class="s">memory traffic (16.94 vs 14.19 MB).</text>
+  <line x1="348" y1="528" x2="574" y2="528" stroke="#f1f5f9"/>
+  <text x="348" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">widen_dot: 36 it, 0 ULPs</text>
+  <text x="348" y="566" fill="#64748b" font-size="11" class="s">-16.2% total traffic vs fp32</text>
+
+  <rect x="610" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="628" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">Modified Gram-Schmidt</text>
+  <text x="628" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">VLEN=1024 is WORST (FAIL)</text>
+  <text x="628" y="496" fill="#52525b" font-size="11.5" class="s">Orthogonality loss 0.0250 at 1024</text>
+  <text x="628" y="512" fill="#52525b" font-size="11.5" class="s">vs 0.0153 at 512 (non-monotonic).</text>
+  <line x1="628" y1="528" x2="854" y2="528" stroke="#f1f5f9"/>
+  <text x="628" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">widen_dot: 0.00957 (0 ULPs)</text>
+  <text x="628" y="566" fill="#64748b" font-size="11" class="s">2.6x tighter orthogonality</text>
+
+  <rect x="890" y="430" width="260" height="156" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
+  <text x="908" y="454" fill="#92400e" font-size="13" font-weight="700" class="s">Real Bug Caught by numpass</text>
+  <text x="908" y="476" fill="#b45309" font-size="12" font-weight="700" class="m">VLA Stencil Overlap Bug</text>
+  <text x="908" y="496" fill="#78350f" font-size="11.5" class="s">Overlapping east/west vector</text>
+  <text x="908" y="512" fill="#78350f" font-size="11.5" class="s">updates made stencil order depend</text>
+  <text x="908" y="528" fill="#78350f" font-size="11.5" class="s">on VLEN (invisible to 1-VLEN tests).</text>
+  <text x="908" y="566" fill="#15803d" font-size="11" font-weight="700" class="m">Isolated &amp; regression-tested</text>
+
+  <!-- SECTION 4: ROADMAP BAR (Bottom) -->
+  <text x="50" y="622" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">4. STATUS &amp; NEXT MILESTONES</text>
+  <rect x="50" y="636" width="1100" height="78" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="72" y="664" fill="#15803d" font-size="12" font-weight="700" class="m">v0.1 (Done)</text>
+  <text x="72" y="684" fill="#334155" font-size="11.5" class="s">CLI + QEMU RVV 1.0 + YAML contracts</text>
+  <text x="72" y="700" fill="#64748b" font-size="11" class="s">14/14 tests, E1-E6, GCC auto-vec</text>
+
+  <line x1="336" y1="650" x2="336" y2="700" stroke="#e2e8f0"/>
+  <text x="358" y="664" fill="#2563eb" font-size="12" font-weight="700" class="m">v0.2 (Next)</text>
+  <text x="358" y="684" fill="#334155" font-size="11.5" class="s">Spike ISA sim + real RVV 1.0 silicon</text>
+  <text x="358" y="700" fill="#64748b" font-size="11" class="s">SpacemiT K1 (256), K230 (128)</text>
+
+  <line x1="636" y1="650" x2="636" y2="700" stroke="#e2e8f0"/>
+  <text x="658" y="664" fill="#d97706" font-size="12" font-weight="700" class="m">v0.3 (Dynamic Observatory)</text>
+  <text x="658" y="684" fill="#334155" font-size="11.5" class="s">QEMU TCG plugin for dynamic counts,</text>
+  <text x="658" y="700" fill="#64748b" font-size="11" class="s">cancellation events, exact byte traffic</text>
+
+  <line x1="920" y1="650" x2="920" y2="700" stroke="#e2e8f0"/>
+  <text x="942" y="664" fill="#52525b" font-size="12" font-weight="700" class="m">Long-Term</text>
+  <text x="942" y="684" fill="#334155" font-size="11.5" class="s">SuiteSparse, DSP/FFT, ARM SVE</text>
+  <text x="942" y="700" fill="#64748b" font-size="11" class="s">Recoverable Numerical Computing</text>
+</svg>

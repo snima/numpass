@@ -1,0 +1,23 @@
+name: mgs_vandermonde_orthogonality
+architecture:
+  isa: rv64gcv
+  vlen: [128, 256, 512, 1024]
+  elen: 64
+
+args: ["fp32", "512", "18", "5e-5"]
+
+numerical_contract:
+  precision: fp32
+  metric_key: orthogonality_loss
+  finite_output: true
+  metrics:
+    detected_rank:
+      eq: 18
+    orthogonality_loss:
+      max: 0.02
+
+report:
+  formats:
+    - terminal
+    - json
+    - html

@@ -1,0 +1,25 @@
+name: cg_2d_elliptic_portability
+architecture:
+  isa: rv64gcv
+  vlen: [128, 256, 512, 1024]
+  elen: 64
+
+args: ["fp32", "64", "64", "1e-6", "1500", "1000"]
+
+numerical_contract:
+  precision: fp32
+  metric_key: true_rel_residual_fp64
+  finite_output: true
+  metrics:
+    converged:
+      eq: true
+    iterations:
+      max: 40
+    true_rel_residual_fp64:
+      max: 1.5e-5
+
+report:
+  formats:
+    - terminal
+    - json
+    - html

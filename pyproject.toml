@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numpass"
+version = "0.1.0"
+description = "numpass: Numerical Portability, Observability, and Contract Verification for RISC-V Vector (RVV) Software"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Nima Sahraneshinsamani", email = "sahrans@uji.es" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/snima/numpass"
+Repository = "https://github.com/snima/numpass"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "mpmath>=1.3",
+]
+
+[project.scripts]
+numpass = "numpass.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

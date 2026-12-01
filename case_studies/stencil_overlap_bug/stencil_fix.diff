@@ -1,0 +1,22 @@
+--- case_studies/stencil_overlap_bug/cg_stencil_buggy.c	2026-12-01 22:54:22.929267994 +0100
++++ case_studies/stencil_overlap_bug/cg_stencil_fixed.c	2026-12-01 22:54:12.973545458 +0100
+@@ -146,14 +146,15 @@
+             size_t k = 0;
+             while (k < cnt) {
+                 size_t vl = __riscv_vsetvl_e32m1(cnt - k);
+-                /* BUG: y[row + k .. row + k + vl - 1] and y[row + k + 1 .. row + k + vl] overlap by vl-1!
+-                 * Boundary element y[row + k + vl] gets west-before-east, while interior gets east-before-west,
+-                 * making floating-point rounding order depend directly on hardware VLEN! */
+                 vfloat32m1_t vy_w = __riscv_vle32_v_f32m1(y + row + k, vl);
+                 vfloat32m1_t vx_e = __riscv_vle32_v_f32m1(x + row + k + 1, vl);
+                 vy_w = __riscv_vfnmsac_vf_f32m1(vy_w, kx, vx_e, vl);
+                 __riscv_vse32_v_f32m1(y + row + k, vy_w, vl);
+-
++                k += vl;
++            }
++            k = 0;
++            while (k < cnt) {
++                size_t vl = __riscv_vsetvl_e32m1(cnt - k);
+                 vfloat32m1_t vy_e = __riscv_vle32_v_f32m1(y + row + k + 1, vl);
+                 vfloat32m1_t vx_w = __riscv_vle32_v_f32m1(x + row + k, vl);
+                 vy_e = __riscv_vfnmsac_vf_f32m1(vy_e, kx, vx_w, vl);

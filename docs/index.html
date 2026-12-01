@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NUMPASS — Same Binary, Different Numbers (RV64GCV)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --border: #1f2937;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --pass: #22c55e;
+    --fail: #ef4444;
+    --teal: #14b8a6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    padding: 2rem 2rem 1.2rem; border-bottom: 1px solid var(--border);
+    max-width: 1120px; margin: 0 auto;
+  }
+  h1 { margin: 0 0 0.35rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; font-size: 1.02rem; }
+  main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 2rem 3rem; display: grid; gap: 1.5rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem;
+  }
+  h2 { margin: 0 0 0.6rem; font-size: 1.25rem; color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0; align-items: center; }
+  button {
+    background: #1e293b; color: var(--text); border: 1px solid #334155;
+    padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600;
+  }
+  button.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+  canvas { width: 100%; height: 290px; background: #060a14; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.92rem; }
+  th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  code { background: #1e293b; padding: 0.15rem 0.38rem; border-radius: 4px; font-size: 0.88em; }
+  .badge-pass { color: var(--pass); font-weight: 700; }
+  .badge-fail { color: var(--fail); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; }
+  .stat .k { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .v { font-size: 1.35rem; font-weight: 700; margin-top: 0.2rem; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NUMPASS: Same Binary, Different Numbers</h1>
+  <p class="sub">Interactive Numerical Portability Explorer for RISC-V Vector (RV64GCV) Software — Real QEMU 8.2.2 Empirical Data</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Why Even Ordered <code>vfredosum</code> Diverges Across VLEN</h2>
+    <p class="muted">
+      A Vector-Length Agnostic (VLA) loop with <code>vfadd.vv</code> / <code>vfmacc.vv</code> partitions array indices into
+      <code>VLMAX = VLEN / 32</code> modular lanes before the final reduction. Select a VLEN below to see how the exact same binary regroups elements and changes the floating-point associativity tree:
+    </p>
+    <div class="controls">
+      <span class="muted">Select VLEN:</span>
+      <button class="vlen-btn active" data-vlen="128">VLEN = 128 (VLMAX = 4)</button>
+      <button class="vlen-btn" data-vlen="256">VLEN = 256 (VLMAX = 8)</button>
+      <button class="vlen-btn" data-vlen="512">VLEN = 512 (VLMAX = 16)</button>
+      <button class="vlen-btn" data-vlen="1024">VLEN = 1024 (VLMAX = 32)</button>
+    </div>
+    <canvas id="laneCanvas" width="1040" height="290"></canvas>
+    <p id="laneCaption" class="muted" style="margin-top:0.6rem;"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Real RV64GCV Experiments (QEMU 8.2.2, Same Static ELF Binaries)</h2>
+    <div class="controls">
+      <button class="exp-btn active" data-exp="dot">E1: Dot Product (N=4096)</button>
+      <button class="exp-btn" data-exp="cg">E2/E5: Conjugate Gradient 2D PDE</button>
+      <button class="exp-btn" data-exp="mgs">E2/E3: Modified Gram-Schmidt (k=18)</button>
+    </div>
+    <div id="expSummary" class="grid2" style="margin:0.8rem 0;"></div>
+    <div id="expTable"></div>
+    <p class="muted" style="margin-top:0.8rem;">
+      Coverage note: All numbers above are real executions of static RV64GCV ELF64 binaries under <code>qemu-riscv64-static 8.2.2</code>.
+      Empirical PASS does not prove correctness for all inputs or microarchitectures.
+    </p>
+  </section>
+</main>
+
+<script>
+const canvas = document.getElementById("laneCanvas");
+const ctx = canvas.getContext("2d");
+const caption = document.getElementById("laneCaption");
+
+const PALETTE = [
+  "#38bdf8","#f472b6","#34d399","#fbbf24","#a78bfa","#fb7185","#2dd4bf","#f97316",
+  "#60a5fa","#e879f9","#4ade80","#facc15","#818cf8","#f87171","#22d3ee","#fb923c"
+];
+
+function drawLanes(vlen) {
+  const vlmax = vlen / 32;
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Top row: 32 input elements x[0..31]
+  const N = 32;
+  const padX = 36, topY = 44, boxW = (W - 2 * padX) / N;
+  ctx.font = "12px monospace";
+  ctx.fillStyle = "#9ca3af";
+  ctx.fillText("Input elements x[0..31] (FP32) — color = accumulator lane (i mod VLMAX)", padX, 24);
+
+  for (let i = 0; i < N; i++) {
+    const lane = i % vlmax;
+    const col = PALETTE[lane % PALETTE.length];
+    const x = padX + i * boxW;
+    ctx.fillStyle = col + "33";
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(x + 2, topY, boxW - 4, 34);
+    ctx.strokeRect(x + 2, topY, boxW - 4, 34);
+    ctx.fillStyle = "#f8fafc";
+    ctx.textAlign = "center";
+    ctx.fillText(String(i), x + boxW / 2, topY + 21);
+
+    // Connector line to lane accumulator
+    const laneW = (W - 2 * padX) / vlmax;
+    const lx = padX + lane * laneW + laneW / 2;
+    ctx.beginPath();
+    ctx.strokeStyle = col + "66";
+    ctx.moveTo(x + boxW / 2, topY + 34);
+    ctx.bezierCurveTo(x + boxW / 2, topY + 85, lx, 120, lx, 165);
+    ctx.stroke();
+  }
+
+  // Middle row: VLMAX lane accumulators
+  const laneY = 165, laneW = (W - 2 * padX) / vlmax;
+  for (let r = 0; r < vlmax; r++) {
+    const col = PALETTE[r % PALETTE.length];
+    const lx = padX + r * laneW;
+    ctx.fillStyle = col + "44";
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(lx + 2, laneY, laneW - 4, 36);
+    ctx.strokeRect(lx + 2, laneY, laneW - 4, 36);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = vlmax > 16 ? "10px monospace" : "12px monospace";
+    ctx.fillText("L" + r, lx + laneW / 2, laneY + 22);
+
+    // Arrow to vfredosum
+    ctx.beginPath();
+    ctx.strokeStyle = "#64748b";
+    ctx.moveTo(lx + laneW / 2, laneY + 36);
+    ctx.lineTo(W / 2, 238);
+    ctx.stroke();
+  }
+
+  // Bottom box: vfredosum.vs
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.fillRect(W / 2 - 190, 238, 380, 38);
+  ctx.strokeRect(W / 2 - 190, 238, 380, 38);
+  ctx.fillStyle = "#e0f2fe";
+  ctx.font = "13px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(`vfredosum.vs (reduces ${vlmax} partial sums)`, W / 2, 261);
+
+  caption.innerHTML =
+    `At <strong>VLEN = ${vlen}</strong> (<code>VLMAX = ${vlmax}</code>), lane <code>L0</code> sums indices ` +
+    `<code>0, ${vlmax}, ${2*vlmax}, ...</code>. Changing VLEN changes which terms share a lane, altering cancellation and rounding before <code>vfredosum.vs</code> ever executes.`;
+}
+
+document.querySelectorAll(".vlen-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".vlen-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    drawLanes(Number(btn.dataset.vlen));
+  });
+});
+drawLanes(128);
+
+const EXPERIMENTS = {
+  dot: {
+    stats: [
+      { k: "Binary SHA-256", v: "6ae470096c97d25e..." },
+      { k: "FP32 Cross-VLEN ULP Spread", v: "2,097,152 ULPs" },
+      { k: "Widen (vfwmacc.vv) Spread", v: "0 ULPs (Exact)" },
+      { k: "Extra Memory Loaded", v: "0 Bytes (0%)" }
+    ],
+    headers: ["VLEN", "FP32 Result (vfmacc.vv)", "FP32 Rel Error", "Contract (≤5%)", "Widen Result (vfwmacc.vv)", "Widen Contract"],
+    rows: [
+      ["128", "1.1796875 (0x1.2ep+0)", "13.03%", "FAIL", "1.04365385 (0x1.0b2c...)", "PASS"],
+      ["256", "1.015625 (0x1.04p+0)", "2.69%", "PASS", "1.04365385 (0x1.0b2c...)", "PASS"],
+      ["512", "1.12109375 (0x1.1fp+0)", "7.42%", "FAIL", "1.04365385 (0x1.0b2c...)", "PASS"],
+      ["1024", "0.96484375 (0x1.eep-1)", "7.55%", "FAIL", "1.04365385 (0x1.0b2c...)", "PASS"]
+    ]
+  },
+  cg: {
+    stats: [
+      { k: "Problem", v: "2D Elliptic PDE (64×64)" },
+      { k: "FP32 Iterations", v: "36 – 43 iters (+19.4%)" },
+      { k: "Widen Iterations (All VLENs)", v: "36 iters (0-ULP)" },
+      { k: "Memory Traffic Saved", v: "−16.2% (2.75 MB)" }
+    ],
+    headers: ["VLEN", "FP32 Iters", "FP32 Arch Traffic", "FP32 Contract (≤40 it)", "Widen Iters / Traffic", "Widen Contract"],
+    rows: [
+      ["128", "43", "16.94 MB", "FAIL", "36 / 14.19 MB", "PASS"],
+      ["256", "43", "16.94 MB", "FAIL", "36 / 14.19 MB", "PASS"],
+      ["512", "43", "16.94 MB", "FAIL", "36 / 14.19 MB", "PASS"],
+      ["1024", "36", "14.19 MB", "PASS", "36 / 14.19 MB", "PASS"]
+    ]
+  },
+  mgs: {
+    stats: [
+      { k: "Binary SHA-256", v: "f0e6bc5058bd8166..." },
+      { k: "Problem", v: "Vandermonde m=512, k=18" },
+      { k: "Worst FP32 VLEN", v: "VLEN=1024 (0.0250)" },
+      { k: "Widen Orthogonality", v: "0.00957 (All VLENs)" }
+    ],
+    headers: ["VLEN", "FP32 ||QᵀQ−I||_F", "FP32 Contract (≤0.02)", "Widen ||QᵀQ−I||_F", "Widen Contract"],
+    rows: [
+      ["128", "0.01685", "PASS", "0.00957", "PASS"],
+      ["256", "0.01861", "PASS", "0.00957", "PASS"],
+      ["512", "0.01530", "PASS", "0.00957", "PASS"],
+      ["1024", "0.02505", "FAIL", "0.00957", "PASS"]
+    ]
+  }
+};
+
+function renderExp(key) {
+  const e = EXPERIMENTS[key];
+  document.getElementById("expSummary").innerHTML = e.stats.map(s =>
+    `<div class="stat"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`
+  ).join("");
+  const th = e.headers.map(h => `<th>${h}</th>`).join("");
+  const trs = e.rows.map(r => `<tr>${r.map(c => {
+    if (c === "PASS") return `<td class="badge-pass">PASS</td>`;
+    if (c === "FAIL") return `<td class="badge-fail">FAIL</td>`;
+    return `<td><code>${c}</code></td>`;
+  }).join("")}</tr>`).join("");
+  document.getElementById("expTable").innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+
+document.querySelectorAll(".exp-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".exp-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderExp(btn.dataset.exp);
+  });
+});
+renderExp("dot");
+</script>
+</body>
+</html>

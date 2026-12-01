@@ -1,0 +1,23 @@
+name: dot_fp32_portability
+architecture:
+  isa: rv64gcv
+  vlen: [128, 256, 512, 1024]
+  elen: 64
+
+args: ["fma", "4096", "100", "7"]
+
+numerical_contract:
+  precision: fp32
+  metric_key: result
+  relative_error: 0.05
+  finite_output: true
+
+reference:
+  type: external-fp64-neumaier
+  value: 1.0436538457870483
+
+report:
+  formats:
+    - terminal
+    - json
+    - html
