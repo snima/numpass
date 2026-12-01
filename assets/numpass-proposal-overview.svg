@@ -1,179 +1,214 @@
-<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Clean light archival canvas suitable for PDF proposals, grants, and slides -->
-  <rect width="1200" height="760" fill="#fafaf9"/>
-  <rect x="20" y="20" width="1160" height="720" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5"/>
+<svg width="1200" height="780" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 1990s IEEE / Hardware Datasheet / Bell Labs Technical Sheet -->
+  <rect width="1200" height="780" fill="#f4f2ea"/>
+  <!-- Outer double drafting frame -->
+  <rect x="18" y="18" width="1164" height="744" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <rect x="24" y="24" width="1152" height="732" stroke="#111111" stroke-width="0.9"/>
 
   <style>
-    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .s { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .m { font-family: 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace; }
+    .h { font-family: 'Liberation Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   </style>
 
-  <!-- Header Banner -->
-  <g transform="translate(46, 38) scale(0.85)">
-    <rect x="11" y="5" width="42" height="54" rx="6" stroke="#18181b" stroke-width="2.6"/>
-    <line x1="18" y1="6.5" x2="18" y2="57.5" stroke="#18181b" stroke-opacity="0.3" stroke-width="1.6"/>
-    <rect x="23" y="14" width="24" height="4.2" rx="1.2" fill="#2563eb"/>
-    <rect x="23" y="21" width="11" height="4.2" rx="1.2" fill="#18181b" fill-opacity="0.85"/>
-    <rect x="36" y="21" width="11" height="4.2" rx="1.2" fill="#2563eb"/>
-    <rect x="23" y="28" width="4.8" height="4.2" rx="1" fill="#18181b" fill-opacity="0.75"/>
-    <rect x="29.4" y="28" width="4.8" height="4.2" rx="1" fill="#2563eb"/>
-    <rect x="35.8" y="28" width="4.8" height="4.2" rx="1" fill="#18181b" fill-opacity="0.75"/>
-    <rect x="42.2" y="28" width="4.8" height="4.2" rx="1" fill="#d97706"/>
-    <rect x="26" y="42" width="18" height="9" rx="1.5" stroke="#d97706" stroke-width="1.8"/>
-    <line x1="26" y1="46.5" x2="32" y2="46.5" stroke="#d97706" stroke-width="1.6"/>
-    <line x1="38" y1="46.5" x2="44" y2="46.5" stroke="#d97706" stroke-width="1.6"/>
-    <circle cx="35" cy="46.5" r="2.6" fill="#d97706"/>
+  <!-- Top Datasheet Title Block -->
+  <rect x="24" y="24" width="1152" height="84" fill="#f7f5ee"/>
+  <line x1="24" y1="108" x2="1176" y2="108" stroke="#111111" stroke-width="2"/>
+
+  <!-- 90s Sharp Passport Logo -->
+  <g transform="translate(42, 37) scale(0.92)">
+    <rect x="13" y="7" width="42" height="52" fill="#003399"/>
+    <rect x="9" y="3" width="42" height="52" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+    <line x1="16" y1="4" x2="16" y2="54" stroke="#111111" stroke-width="1.6"/>
+    <rect x="21" y="11" width="24" height="5" fill="#003399"/>
+    <rect x="21" y="19" width="11" height="5" fill="#111111"/>
+    <rect x="34" y="19" width="11" height="5" fill="#003399"/>
+    <rect x="21" y="27" width="4.5" height="5" fill="#111111"/>
+    <rect x="27.5" y="27" width="4.5" height="5" fill="#003399"/>
+    <rect x="34" y="27" width="4.5" height="5" fill="#111111"/>
+    <rect x="40.5" y="27" width="4.5" height="5" fill="#b00020"/>
+    <rect x="23" y="39" width="20" height="9" stroke="#111111" stroke-width="1.8"/>
+    <line x1="23" y1="43.5" x2="30" y2="43.5" stroke="#111111" stroke-width="1.6"/>
+    <line x1="36" y1="43.5" x2="43" y2="43.5" stroke="#111111" stroke-width="1.6"/>
+    <rect x="30.5" y="41" width="5" height="5" fill="#b00020"/>
   </g>
-  <text x="108" y="68" fill="#18181b" font-size="28" font-weight="700" class="m">numpass</text>
-  <text x="242" y="68" fill="#52525b" font-size="18" font-weight="500" class="s">Same Binary, Different Numbers</text>
-  <text x="108" y="90" fill="#71717a" font-size="13" class="s">Numerical Portability Verification, First-Divergence Localization, and RVV Instruction Observability for RISC-V Vector (RV64GCV)</text>
 
-  <rect x="945" y="48" width="205" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="1047" y="71" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="600" class="m">RVV 1.0 · Open Source</text>
+  <text x="112" y="64" fill="#111111" font-size="30" font-weight="700" letter-spacing="1" class="m">NUMPASS</text>
+  <text x="272" y="64" fill="#003399" font-size="18" font-weight="700" class="m">// SAME BINARY, DIFFERENT NUMBERS</text>
+  <text x="112" y="89" fill="#333333" font-size="12.5" font-weight="700" class="m">NUMERICAL PORTABILITY VERIFICATION &amp; RVV 1.0 OBSERVABILITY FOR RV64GCV SOFTWARE</text>
 
-  <line x1="46" y1="112" x2="1154" y2="112" stroke="#e4e4e7"/>
+  <!-- Right spec table in header -->
+  <line x1="910" y1="24" x2="910" y2="108" stroke="#111111" stroke-width="1.5"/>
+  <line x1="910" y1="52" x2="1176" y2="52" stroke="#111111" stroke-width="1"/>
+  <line x1="910" y1="80" x2="1176" y2="80" stroke="#111111" stroke-width="1"/>
+  <text x="922" y="42" fill="#111111" font-size="11" font-weight="700" class="m">ISA: RV64GCV (RVV 1.0)</text>
+  <text x="922" y="70" fill="#111111" font-size="11" font-weight="700" class="m">REPO: github.com/snima/numpass</text>
+  <text x="922" y="98" fill="#003399" font-size="11" font-weight="700" class="m">DOC: PROPOSAL SHEET REV 0.1</text>
 
   <!-- SECTION 1: THE PROBLEM (Left) -->
-  <text x="50" y="142" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">1. THE PROBLEM: ISA COMPLIANCE != NUMERICAL PORTABILITY</text>
+  <rect x="44" y="128" width="540" height="24" fill="#111111"/>
+  <text x="54" y="144" fill="#ffffff" font-size="11.5" font-weight="700" letter-spacing="0.6" class="m">01. PROBLEM: ISA COMPLIANCE != NUMERICAL PORTABILITY</text>
 
-  <rect x="50" y="156" width="530" height="222" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="70" y="182" fill="#18181b" font-size="13.5" font-weight="600" class="s">A single RV64GCV binary regroups FP32 lanes by VLMAX = VLEN / 32:</text>
+  <rect x="48" y="156" width="540" height="226" fill="#d8d6cc"/>
+  <rect x="44" y="152" width="540" height="226" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="60" y="178" fill="#111111" font-size="12" font-weight="700" class="m">VLA strip-mining groups FP32 elements by VLMAX = VLEN / 32:</text>
 
-  <!-- Visual Lane Split bars -->
-  <text x="70" y="214" fill="#52525b" font-size="11.5" class="m">VLEN=128  (4 lanes)</text>
-  <rect x="220" y="201" width="80" height="18" rx="3" fill="#2563eb"/>
-  <rect x="304" y="201" width="80" height="18" rx="3" fill="#60a5fa"/>
-  <rect x="388" y="201" width="80" height="18" rx="3" fill="#93c5fd"/>
-  <rect x="472" y="201" width="80" height="18" rx="3" fill="#d97706"/>
+  <!-- Sharp register lane bars (1990s block diagram) -->
+  <text x="60" y="211" fill="#111111" font-size="11.5" font-weight="700" class="m">VLEN=128  [ 4]</text>
+  <rect x="194" y="197" width="88" height="19" fill="#003399" stroke="#111111" stroke-width="1.2"/>
+  <rect x="286" y="197" width="88" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1.2"/>
+  <rect x="378" y="197" width="88" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1.2"/>
+  <rect x="470" y="197" width="88" height="19" fill="#b00020" stroke="#111111" stroke-width="1.2"/>
 
-  <text x="70" y="246" fill="#52525b" font-size="11.5" class="m">VLEN=256  (8 lanes)</text>
-  <g transform="translate(220, 233)">
-    <rect x="0" y="0" width="38" height="18" rx="2.5" fill="#2563eb"/>
-    <rect x="42" y="0" width="38" height="18" rx="2.5" fill="#60a5fa"/>
-    <rect x="84" y="0" width="38" height="18" rx="2.5" fill="#93c5fd"/>
-    <rect x="126" y="0" width="38" height="18" rx="2.5" fill="#d97706"/>
-    <rect x="168" y="0" width="38" height="18" rx="2.5" fill="#2563eb"/>
-    <rect x="210" y="0" width="38" height="18" rx="2.5" fill="#60a5fa"/>
-    <rect x="252" y="0" width="38" height="18" rx="2.5" fill="#93c5fd"/>
-    <rect x="294" y="0" width="38" height="18" rx="2.5" fill="#d97706"/>
+  <text x="60" y="243" fill="#111111" font-size="11.5" font-weight="700" class="m">VLEN=256  [ 8]</text>
+  <g transform="translate(194, 229)">
+    <rect x="0" y="0" width="42" height="19" fill="#003399" stroke="#111111" stroke-width="1.1"/>
+    <rect x="46" y="0" width="42" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1.1"/>
+    <rect x="92" y="0" width="42" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1.1"/>
+    <rect x="138" y="0" width="42" height="19" fill="#b00020" stroke="#111111" stroke-width="1.1"/>
+    <rect x="184" y="0" width="42" height="19" fill="#003399" stroke="#111111" stroke-width="1.1"/>
+    <rect x="230" y="0" width="42" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1.1"/>
+    <rect x="276" y="0" width="42" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1.1"/>
+    <rect x="322" y="0" width="42" height="19" fill="#b00020" stroke="#111111" stroke-width="1.1"/>
   </g>
 
-  <text x="70" y="278" fill="#52525b" font-size="11.5" class="m">VLEN=512  (16 lanes)</text>
-  <g transform="translate(220, 265)">
-    <rect x="0" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
-    <rect x="21" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
-    <rect x="42" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
-    <rect x="63" y="0" width="17" height="18" rx="2" fill="#d97706"/>
-    <rect x="84" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
-    <rect x="105" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
-    <rect x="126" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
-    <rect x="147" y="0" width="17" height="18" rx="2" fill="#d97706"/>
-    <rect x="168" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
-    <rect x="189" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
-    <rect x="210" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
-    <rect x="231" y="0" width="17" height="18" rx="2" fill="#d97706"/>
-    <rect x="252" y="0" width="17" height="18" rx="2" fill="#2563eb"/>
-    <rect x="273" y="0" width="17" height="18" rx="2" fill="#60a5fa"/>
-    <rect x="294" y="0" width="17" height="18" rx="2" fill="#93c5fd"/>
-    <rect x="315" y="0" width="17" height="18" rx="2" fill="#d97706"/>
+  <text x="60" y="275" fill="#111111" font-size="11.5" font-weight="700" class="m">VLEN=512  [16]</text>
+  <g transform="translate(194, 261)">
+    <rect x="0" y="0" width="20" height="19" fill="#003399" stroke="#111111" stroke-width="1"/>
+    <rect x="23" y="0" width="20" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1"/>
+    <rect x="46" y="0" width="20" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1"/>
+    <rect x="69" y="0" width="20" height="19" fill="#b00020" stroke="#111111" stroke-width="1"/>
+    <rect x="92" y="0" width="20" height="19" fill="#003399" stroke="#111111" stroke-width="1"/>
+    <rect x="115" y="0" width="20" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1"/>
+    <rect x="138" y="0" width="20" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1"/>
+    <rect x="161" y="0" width="20" height="19" fill="#b00020" stroke="#111111" stroke-width="1"/>
+    <rect x="184" y="0" width="20" height="19" fill="#003399" stroke="#111111" stroke-width="1"/>
+    <rect x="207" y="0" width="20" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1"/>
+    <rect x="230" y="0" width="20" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1"/>
+    <rect x="253" y="0" width="20" height="19" fill="#b00020" stroke="#111111" stroke-width="1"/>
+    <rect x="276" y="0" width="20" height="19" fill="#003399" stroke="#111111" stroke-width="1"/>
+    <rect x="299" y="0" width="20" height="19" fill="#4b7bec" stroke="#111111" stroke-width="1"/>
+    <rect x="322" y="0" width="20" height="19" fill="#a5b8e8" stroke="#111111" stroke-width="1"/>
+    <rect x="345" y="0" width="20" height="19" fill="#b00020" stroke="#111111" stroke-width="1"/>
   </g>
 
-  <text x="70" y="310" fill="#52525b" font-size="11.5" class="m">VLEN=1024 (32 lanes)</text>
-  <rect x="220" y="297" width="332" height="18" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="6 4"/>
-  <text x="386" y="310" text-anchor="middle" fill="#334155" font-size="10.5" class="m">32 independent FP32 accumulators -&gt; 4 distinct sums</text>
+  <text x="60" y="307" fill="#111111" font-size="11.5" font-weight="700" class="m">VLEN=1024 [32]</text>
+  <rect x="194" y="293" width="365" height="19" fill="#f4f2ea" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="376" y="306" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="700" class="m">32 FP32 LANES -&gt; 4 DISTINCT IEEE-754 SUMS</text>
 
-  <text x="70" y="346" fill="#b91c1c" font-size="12" font-weight="600" class="s">Even ordered reduction (vfredosum) diverges across VLENs because</text>
-  <text x="70" y="364" fill="#52525b" font-size="12" class="s">preceding vfadd.vv / vfmacc.vv strip-mining changes associativity trees.</text>
+  <line x1="60" y1="328" x2="568" y2="328" stroke="#111111" stroke-width="1"/>
+  <text x="60" y="348" fill="#b00020" font-size="11.5" font-weight="700" class="m">NOTE: Even ordered vfredosum diverges across VLENs</text>
+  <text x="60" y="366" fill="#333333" font-size="11.5" class="m">because preceding vfadd.vv/vfmacc.vv change grouping.</text>
 
-  <!-- SECTION 2: THE TOOL (Right) -->
-  <text x="610" y="142" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">2. THE TOOL: numpass WORKFLOW (CLI + CI)</text>
+  <!-- SECTION 2: TOOL PIPELINE (Right) -->
+  <rect x="610" y="128" width="546" height="24" fill="#111111"/>
+  <text x="620" y="144" fill="#ffffff" font-size="11.5" font-weight="700" letter-spacing="0.6" class="m">02. ARCHITECTURE: NUMPASS CLI &amp; CI VERIFIER</text>
 
-  <rect x="610" y="156" width="540" height="222" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="614" y="156" width="546" height="226" fill="#d8d6cc"/>
+  <rect x="610" y="152" width="546" height="226" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
 
-  <!-- 4 compact workflow steps -->
-  <rect x="630" y="174" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="644" y="196" fill="#2563eb" font-size="11.5" font-weight="700" class="m">numpass compare / verify</text>
-  <text x="644" y="216" fill="#334155" font-size="11.5" class="s">Runs one unmodified RV64GCV</text>
-  <text x="644" y="232" fill="#334155" font-size="11.5" class="s">ELF across VLEN=128..1024</text>
-  <text x="644" y="248" fill="#64748b" font-size="11" class="m">SHA-256 + YAML contracts</text>
+  <!-- 4 crisp engineering subsystem blocks -->
+  <rect x="626" y="168" width="250" height="92" fill="#f7f5ee" stroke="#111111" stroke-width="1.4"/>
+  <rect x="626" y="168" width="250" height="22" fill="#003399"/>
+  <text x="636" y="183" fill="#ffffff" font-size="11" font-weight="700" class="m">1. numpass compare / verify</text>
+  <text x="636" y="206" fill="#111111" font-size="11" class="m">Executes 1 static RV64GCV ELF</text>
+  <text x="636" y="223" fill="#111111" font-size="11" class="m">across VLEN=128..1024 + SHA256</text>
+  <text x="636" y="244" fill="#003399" font-size="10.5" font-weight="700" class="m">YAML CONTRACTS | EXIT 0/1/2</text>
 
-  <rect x="888" y="174" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="902" y="196" fill="#2563eb" font-size="11.5" font-weight="700" class="m">Exact Bit-Pattern ULP</text>
-  <text x="902" y="216" fill="#334155" font-size="11.5" class="s">Lossless IEEE-754 decoding</text>
-  <text x="902" y="232" fill="#334155" font-size="11.5" class="s">(fp32_bits / hex_float) plus</text>
-  <text x="902" y="248" fill="#64748b" font-size="11" class="m">80-digit mpmath checks</text>
+  <rect x="890" y="168" width="250" height="92" fill="#f7f5ee" stroke="#111111" stroke-width="1.4"/>
+  <rect x="890" y="168" width="250" height="22" fill="#003399"/>
+  <text x="900" y="183" fill="#ffffff" font-size="11" font-weight="700" class="m">2. EXACT BIT-PATTERN ULP</text>
+  <text x="900" y="206" fill="#111111" font-size="11" class="m">Lossless IEEE-754 decoding</text>
+  <text x="900" y="223" fill="#111111" font-size="11" class="m">(fp32_bits / hex_float) +</text>
+  <text x="900" y="244" fill="#003399" font-size="10.5" font-weight="700" class="m">80-DIGIT MPMATH REFERENCE</text>
 
-  <rect x="630" y="274" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="644" y="296" fill="#d97706" font-size="11.5" font-weight="700" class="m">numpass divergence</text>
-  <text x="644" y="316" fill="#334155" font-size="11.5" class="s">Aligns stage checkpoints across</text>
-  <text x="644" y="332" fill="#334155" font-size="11.5" class="s">VLENs to locate the exact first</text>
-  <text x="644" y="348" fill="#64748b" font-size="11" class="m">step where bit patterns split</text>
+  <rect x="626" y="272" width="250" height="92" fill="#f7f5ee" stroke="#111111" stroke-width="1.4"/>
+  <rect x="626" y="272" width="250" height="22" fill="#b00020"/>
+  <text x="636" y="287" fill="#ffffff" font-size="11" font-weight="700" class="m">3. numpass divergence</text>
+  <text x="636" y="310" fill="#111111" font-size="11" class="m">Aligns stage checkpoints across</text>
+  <text x="636" y="327" fill="#111111" font-size="11" class="m">VLENs to find exact first step</text>
+  <text x="636" y="348" fill="#b00020" font-size="10.5" font-weight="700" class="m">FIRST BIT-SPLIT DETECTOR</text>
 
-  <rect x="888" y="274" width="242" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="902" y="296" fill="#15803d" font-size="11.5" font-weight="700" class="m">numpass observe</text>
-  <text x="902" y="316" fill="#334155" font-size="11.5" class="s">Static RVV disassembler audit:</text>
-  <text x="902" y="332" fill="#334155" font-size="11.5" class="s">classifies vfmacc, vfwmacc,</text>
-  <text x="902" y="348" fill="#64748b" font-size="11" class="m">vfredosum/usum, memory stride</text>
+  <rect x="890" y="272" width="250" height="92" fill="#f7f5ee" stroke="#111111" stroke-width="1.4"/>
+  <rect x="890" y="272" width="250" height="22" fill="#006633"/>
+  <text x="900" y="287" fill="#ffffff" font-size="11" font-weight="700" class="m">4. numpass observe</text>
+  <text x="900" y="310" fill="#111111" font-size="11" class="m">Static RVV disassembler audit:</text>
+  <text x="900" y="327" fill="#111111" font-size="11" class="m">vfmacc, vfwmacc, vfredosum,</text>
+  <text x="900" y="348" fill="#006633" font-size="10.5" font-weight="700" class="m">STRIDE &amp; ACCUMULATION AUDIT</text>
 
-  <!-- SECTION 3: REAL EMPIRICAL RESULTS (Full width) -->
-  <text x="50" y="416" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">3. VERIFIED EMPIRICAL EVIDENCE (REAL STATIC RV64GCV BINARIES ON QEMU 8.2.2)</text>
+  <!-- SECTION 3: EMPIRICAL EVIDENCE -->
+  <rect x="44" y="404" width="1112" height="24" fill="#111111"/>
+  <text x="54" y="420" fill="#ffffff" font-size="11.5" font-weight="700" letter-spacing="0.6" class="m">03. EMPIRICAL MEASUREMENTS (STATIC RV64GCV BINARIES, GCC 14.2.0 -O2, QEMU 8.2.2)</text>
 
-  <!-- 4 Result Cards -->
-  <rect x="50" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="68" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">Dot Product (N=4096)</text>
-  <text x="68" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">vfmacc.vv: 10/10 seeds FAIL</text>
-  <text x="68" y="496" fill="#52525b" font-size="11.5" class="s">Up to 37.8% rel error and</text>
-  <text x="68" y="512" fill="#52525b" font-size="11.5" class="s">2.1M ULPs cross-VLEN spread.</text>
-  <line x1="68" y1="528" x2="294" y2="528" stroke="#f1f5f9"/>
-  <text x="68" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">vfwmacc.vv: 0 ULPs (PASS)</text>
-  <text x="68" y="566" fill="#64748b" font-size="11" class="s">0 extra DRAM bytes loaded</text>
+  <!-- 4 Crisp Data Cards -->
+  <rect x="48" y="436" width="264" height="162" fill="#d8d6cc"/>
+  <rect x="44" y="432" width="264" height="162" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="44" y="432" width="264" height="24" fill="#f7f5ee"/>
+  <line x1="44" y1="456" x2="308" y2="456" stroke="#111111" stroke-width="1.2"/>
+  <text x="56" y="448" fill="#111111" font-size="11.5" font-weight="700" class="m">E1: DOT PRODUCT (N=4096)</text>
+  <text x="56" y="479" fill="#b00020" font-size="11.5" font-weight="700" class="m">vfmacc.vv: 10/10 SEEDS FAIL</text>
+  <text x="56" y="499" fill="#333333" font-size="11" class="m">Up to 37.8% rel error;</text>
+  <text x="56" y="516" fill="#333333" font-size="11" class="m">2.1M ULPs cross-VLEN spread.</text>
+  <line x1="56" y1="532" x2="296" y2="532" stroke="#111111" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="56" y="553" fill="#006633" font-size="11.5" font-weight="700" class="m">vfwmacc.vv: 0 ULPs [PASS]</text>
+  <text x="56" y="573" fill="#333333" font-size="10.5" class="m">0 extra DRAM bytes loaded</text>
 
-  <rect x="330" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="348" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">2D PDE Conjugate Gradient</text>
-  <text x="348" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">fp32: 43 vs 36 iterations</text>
-  <text x="348" y="496" fill="#52525b" font-size="11.5" class="s">VLEN 128-512 pay +19.4% extra</text>
-  <text x="348" y="512" fill="#52525b" font-size="11.5" class="s">memory traffic (16.94 vs 14.19 MB).</text>
-  <line x1="348" y1="528" x2="574" y2="528" stroke="#f1f5f9"/>
-  <text x="348" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">widen_dot: 36 it, 0 ULPs</text>
-  <text x="348" y="566" fill="#64748b" font-size="11" class="s">-16.2% total traffic vs fp32</text>
+  <rect x="330" y="436" width="264" height="162" fill="#d8d6cc"/>
+  <rect x="326" y="432" width="264" height="162" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="326" y="432" width="264" height="24" fill="#f7f5ee"/>
+  <line x1="326" y1="456" x2="590" y2="456" stroke="#111111" stroke-width="1.2"/>
+  <text x="338" y="448" fill="#111111" font-size="11.5" font-weight="700" class="m">E2/E5: 2D PDE CG (64x64)</text>
+  <text x="338" y="479" fill="#b00020" font-size="11.5" font-weight="700" class="m">fp32: 43 vs 36 ITERATIONS</text>
+  <text x="338" y="499" fill="#333333" font-size="11" class="m">VLEN 128-512 pay +19.4% DRAM</text>
+  <text x="338" y="516" fill="#333333" font-size="11" class="m">traffic (16.94 vs 14.19 MB).</text>
+  <line x1="338" y1="532" x2="578" y2="532" stroke="#111111" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="338" y="553" fill="#006633" font-size="11.5" font-weight="700" class="m">widen_dot: 36 IT, 0 ULPs</text>
+  <text x="338" y="573" fill="#333333" font-size="10.5" class="m">-16.2% total traffic vs fp32</text>
 
-  <rect x="610" y="430" width="262" height="156" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="628" y="454" fill="#18181b" font-size="13" font-weight="700" class="s">Modified Gram-Schmidt</text>
-  <text x="628" y="476" fill="#b91c1c" font-size="12" font-weight="700" class="m">VLEN=1024 is WORST (FAIL)</text>
-  <text x="628" y="496" fill="#52525b" font-size="11.5" class="s">Orthogonality loss 0.0250 at 1024</text>
-  <text x="628" y="512" fill="#52525b" font-size="11.5" class="s">vs 0.0153 at 512 (non-monotonic).</text>
-  <line x1="628" y1="528" x2="854" y2="528" stroke="#f1f5f9"/>
-  <text x="628" y="548" fill="#15803d" font-size="11.5" font-weight="700" class="m">widen_dot: 0.00957 (0 ULPs)</text>
-  <text x="628" y="566" fill="#64748b" font-size="11" class="s">2.6x tighter orthogonality</text>
+  <rect x="612" y="436" width="264" height="162" fill="#d8d6cc"/>
+  <rect x="608" y="432" width="264" height="162" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="608" y="432" width="264" height="24" fill="#f7f5ee"/>
+  <line x1="608" y1="456" x2="872" y2="456" stroke="#111111" stroke-width="1.2"/>
+  <text x="620" y="448" fill="#111111" font-size="11.5" font-weight="700" class="m">E3: GRAM-SCHMIDT (k=18)</text>
+  <text x="620" y="479" fill="#b00020" font-size="11.5" font-weight="700" class="m">VLEN=1024 IS WORST [FAIL]</text>
+  <text x="620" y="499" fill="#333333" font-size="11" class="m">Loss 0.0250 at VLEN=1024 vs</text>
+  <text x="620" y="516" fill="#333333" font-size="11" class="m">0.0153 at 512 (non-monotonic).</text>
+  <line x1="620" y1="532" x2="860" y2="532" stroke="#111111" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="620" y="553" fill="#006633" font-size="11.5" font-weight="700" class="m">widen_dot: 0.00957 (0 ULP)</text>
+  <text x="620" y="573" fill="#333333" font-size="10.5" class="m">2.6x lower orthogonality loss</text>
 
-  <rect x="890" y="430" width="260" height="156" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
-  <text x="908" y="454" fill="#92400e" font-size="13" font-weight="700" class="s">Real Bug Caught by numpass</text>
-  <text x="908" y="476" fill="#b45309" font-size="12" font-weight="700" class="m">VLA Stencil Overlap Bug</text>
-  <text x="908" y="496" fill="#78350f" font-size="11.5" class="s">Overlapping east/west vector</text>
-  <text x="908" y="512" fill="#78350f" font-size="11.5" class="s">updates made stencil order depend</text>
-  <text x="908" y="528" fill="#78350f" font-size="11.5" class="s">on VLEN (invisible to 1-VLEN tests).</text>
-  <text x="908" y="566" fill="#15803d" font-size="11" font-weight="700" class="m">Isolated &amp; regression-tested</text>
+  <rect x="894" y="436" width="266" height="162" fill="#111111"/>
+  <rect x="890" y="432" width="266" height="162" fill="#fffdf0" stroke="#111111" stroke-width="1.8"/>
+  <rect x="890" y="432" width="266" height="24" fill="#ffb000"/>
+  <line x1="890" y1="456" x2="1156" y2="456" stroke="#111111" stroke-width="1.4"/>
+  <text x="902" y="448" fill="#111111" font-size="11.5" font-weight="700" class="m">CASE STUDY: REAL BUG CAUGHT</text>
+  <text x="902" y="479" fill="#b00020" font-size="11.5" font-weight="700" class="m">VLA STENCIL OVERLAP BUG</text>
+  <text x="902" y="499" fill="#111111" font-size="11" class="m">East/west vector updates</text>
+  <text x="902" y="516" fill="#111111" font-size="11" class="m">overlapped by vl-1 lanes;</text>
+  <text x="902" y="533" fill="#111111" font-size="11" class="m">invisible to 1-VLEN tests.</text>
+  <text x="902" y="573" fill="#006633" font-size="11" font-weight="700" class="m">ISOLATED + REGRESSION TESTED</text>
 
-  <!-- SECTION 4: ROADMAP BAR (Bottom) -->
-  <text x="50" y="622" fill="#2563eb" font-size="12" font-weight="700" letter-spacing="0.8" class="m">4. STATUS &amp; NEXT MILESTONES</text>
-  <rect x="50" y="636" width="1100" height="78" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- SECTION 4: MILESTONES TABLE -->
+  <rect x="44" y="618" width="1112" height="24" fill="#111111"/>
+  <text x="54" y="634" fill="#ffffff" font-size="11.5" font-weight="700" letter-spacing="0.6" class="m">04. CURRENT STATUS &amp; ROADMAP</text>
 
-  <text x="72" y="664" fill="#15803d" font-size="12" font-weight="700" class="m">v0.1 (Done)</text>
-  <text x="72" y="684" fill="#334155" font-size="11.5" class="s">CLI + QEMU RVV 1.0 + YAML contracts</text>
-  <text x="72" y="700" fill="#64748b" font-size="11" class="s">14/14 tests, E1-E6, GCC auto-vec</text>
+  <rect x="44" y="642" width="1112" height="90" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <line x1="322" y1="642" x2="322" y2="732" stroke="#111111" stroke-width="1.2"/>
+  <line x1="600" y1="642" x2="600" y2="732" stroke="#111111" stroke-width="1.2"/>
+  <line x1="878" y1="642" x2="878" y2="732" stroke="#111111" stroke-width="1.2"/>
 
-  <line x1="336" y1="650" x2="336" y2="700" stroke="#e2e8f0"/>
-  <text x="358" y="664" fill="#2563eb" font-size="12" font-weight="700" class="m">v0.2 (Next)</text>
-  <text x="358" y="684" fill="#334155" font-size="11.5" class="s">Spike ISA sim + real RVV 1.0 silicon</text>
-  <text x="358" y="700" fill="#64748b" font-size="11" class="s">SpacemiT K1 (256), K230 (128)</text>
+  <text x="58" y="666" fill="#006633" font-size="12" font-weight="700" class="m">[DONE] v0.1</text>
+  <text x="58" y="688" fill="#111111" font-size="11" class="m">CLI + QEMU RVV 1.0 + YAML</text>
+  <text x="58" y="706" fill="#333333" font-size="11" class="m">14/14 tests, E1-E6, GCC auto</text>
 
-  <line x1="636" y1="650" x2="636" y2="700" stroke="#e2e8f0"/>
-  <text x="658" y="664" fill="#d97706" font-size="12" font-weight="700" class="m">v0.3 (Dynamic Observatory)</text>
-  <text x="658" y="684" fill="#334155" font-size="11.5" class="s">QEMU TCG plugin for dynamic counts,</text>
-  <text x="658" y="700" fill="#64748b" font-size="11" class="s">cancellation events, exact byte traffic</text>
+  <text x="336" y="666" fill="#003399" font-size="12" font-weight="700" class="m">[NEXT] v0.2 SILICON</text>
+  <text x="336" y="688" fill="#111111" font-size="11" class="m">Spike + real RVV 1.0 boards</text>
+  <text x="336" y="706" fill="#333333" font-size="11" class="m">SpacemiT K1 (256), K230 (128)</text>
 
-  <line x1="920" y1="650" x2="920" y2="700" stroke="#e2e8f0"/>
-  <text x="942" y="664" fill="#52525b" font-size="12" font-weight="700" class="m">Long-Term</text>
-  <text x="942" y="684" fill="#334155" font-size="11.5" class="s">SuiteSparse, DSP/FFT, ARM SVE</text>
-  <text x="942" y="700" fill="#64748b" font-size="11" class="s">Recoverable Numerical Computing</text>
+  <text x="614" y="666" fill="#b00020" font-size="12" font-weight="700" class="m">[PLAN] v0.3 TCG PLUGIN</text>
+  <text x="614" y="688" fill="#111111" font-size="11" class="m">Dynamic RVV instruction counts,</text>
+  <text x="614" y="706" fill="#333333" font-size="11" class="m">cancellation &amp; exact byte count</text>
+
+  <text x="892" y="666" fill="#111111" font-size="12" font-weight="700" class="m">[TRACK] LONG-TERM</text>
+  <text x="892" y="688" fill="#111111" font-size="11" class="m">SuiteSparse, DSP/FFT, ARM SVE</text>
+  <text x="892" y="706" fill="#333333" font-size="11" class="m">Recoverable Numerical Computing</text>
 </svg>
